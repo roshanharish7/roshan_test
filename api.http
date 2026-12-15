@@ -1,0 +1,57 @@
+
+@baseUrl = http://127.0.0.1:8000
+@token = 01bd640a1c148bfd69845288666a29bd9baf203a
+@employeeId = 1
+
+### List employees
+GET http://127.0.0.1:8000/api/employees/
+Authorization: Token {{token}}
+
+### Create employee
+POST http://127.0.0.1:8000/api/employees/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Alex Smith",
+  "employee_id": "EMP001",
+  "department": "Engineering",
+  "designation": "Developer",
+  "salary": 75000
+}
+
+###
+POST http://127.0.0.1:8000/api/employees/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Steve Santhosh",
+  "employee_id": "EMP003",
+  "department": "Engineering",
+  "designation": "Senior Developer",
+  "salary": 100000
+}
+
+
+
+### Get one employee (set employeeId to the ID returned by Create)
+GET http://127.0.0.1:8000/api/employees/1
+Authorization: Token {{token}}
+
+### Update employee
+PATCH  http://127.0.0.1:8000/api/employees/2/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "name": "Alvin Mathews",
+  "employee_id": "EMP002",
+  "department": "Engineering",
+  "designation": "Junior Developer",
+  "salary": 50000
+}
+
+### Delete employee
+DELETE http://127.0.0.1:8000/api/employees/
+Authorization: Token {{token}}
